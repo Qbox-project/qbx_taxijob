@@ -185,6 +185,7 @@ local function callNpcPoly()
                     NpcData.NpcTaken = true
                     createNpcDelieveryLocation()
                     zone:remove()
+                    isInsidePickupZone = false
                     lib.hideTextUI()
                 end
             end
@@ -344,6 +345,7 @@ function dropNpcPoly()
                     RemovePed(NpcData.Npc)
                     resetNpcTask()
                     delieveryZone:remove()
+                    isInsideDropZone = false
                     lib.hideTextUI()
                     break
                 end
