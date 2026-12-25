@@ -101,7 +101,7 @@ local function getDeliveryLocation()
     NpcData.LastDeliver = NpcData.CurrentDeliver
     if not config.useTarget then -- added checks to disable distance checking if polyzone option is used
         CreateThread(function()
-            while true do
+            while NpcData.Active do
                 local pos = GetEntityCoords(cache.ped)
                 local dist = #(pos - vec3(sharedConfig.npcLocations.deliverLocations[NpcData.CurrentDeliver].x, sharedConfig.npcLocations.deliverLocations[NpcData.CurrentDeliver].y, sharedConfig.npcLocations.deliverLocations[NpcData.CurrentDeliver].z))
                 if dist < 20 then
@@ -148,7 +148,7 @@ end
 
 local function callNpcPoly()
     CreateThread(function()
-        while not NpcData.NpcTaken do
+        while NpcData.Active and not NpcData.NpcTaken do
             if isInsidePickupZone then
                 if IsControlJustPressed(0, 38) then
                     lib.hideTextUI()
@@ -321,6 +321,7 @@ function dropNpcPoly()
                     local veh = cache.vehicle
                     TaskLeaveVehicle(NpcData.Npc, veh, 0)
                     Wait(1000)
+                    if not NpcData.Active then return end
                     SetVehicleDoorShut(veh, 3, false)
                     SetEntityAsMissionEntity(NpcData.Npc, false, true)
                     SetEntityAsNoLongerNeeded(NpcData.Npc)
@@ -354,6 +355,32 @@ function dropNpcPoly()
             Wait(0)
         end
     end)
+end
+
+local function endFare()
+    if NpcData.NpcBlip then RemoveBlip(NpcData.NpcBlip) end
+    if NpcData.DeliveryBlip then RemoveBlip(NpcData.DeliveryBlip) end
+    if NpcData.Npc then DeletePed(NpcData.Npc) end
+
+    if config.useTarget and NpcData.Active then
+        local fareZone = NpcData.NpcTaken and delieveryZone or zone
+        fareZone:remove()
+        if isInsidePickupZone or isInsideDropZone then lib.hideTextUI() end
+        isInsidePickupZone, isInsideDropZone = false, false
+    end
+
+    if meterActive then
+        SendNUIMessage({
+            action = 'toggleMeter'
+        })
+        SendNUIMessage({
+            action = 'resetMeter'
+        })
+        meterActive = false
+    end
+
+    pickupLocation, dropOffLocation = nil, nil
+    resetNpcTask()
 end
 
 local function setLocationsBlip()
@@ -540,6 +567,7 @@ RegisterNetEvent('qb-taxi:client:DoTaxiNpc', function()
             local PedSkin = math.random(1, #config.npcSkins[Gender])
             local model = GetHashKey(config.npcSkins[Gender][PedSkin])
             lib.requestModel(model)
+            if not NpcData.CurrentNpc then return end
             NpcData.Npc = CreatePed(3, model, sharedConfig.npcLocations.takeLocations[NpcData.CurrentNpc].x, sharedConfig.npcLocations.takeLocations[NpcData.CurrentNpc].y, sharedConfig.npcLocations.takeLocations[NpcData.CurrentNpc].z - 0.98, sharedConfig.npcLocations.takeLocations[NpcData.CurrentNpc].w, true, true)
             SetModelAsNoLongerNeeded(model)
             PlaceObjectOnGroundProperly(NpcData.Npc)
@@ -564,7 +592,7 @@ RegisterNetEvent('qb-taxi:client:DoTaxiNpc', function()
             -- added checks to disable distance checking if polyzone option is used
             if not config.useTarget then
                 CreateThread(function()
-                    while not NpcData.NpcTaken do
+                    while NpcData.Active and not NpcData.NpcTaken do
 
                         local pos = GetEntityCoords(cache.ped)
                         local dist = #(pos - vec3(sharedConfig.npcLocations.takeLocations[NpcData.CurrentNpc].x, sharedConfig.npcLocations.takeLocations[NpcData.CurrentNpc].y, sharedConfig.npcLocations.takeLocations[NpcData.CurrentNpc].z))
@@ -743,6 +771,7 @@ end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     isLoggedIn = false
+    endFare()
     init()
 end)
 
