@@ -59,6 +59,21 @@ local function resetMeter()
     }
 end
 
+local function setMeterActive(active)
+    -- the page can only switch between on and off
+    if meterActive ~= active then
+        SendNUIMessage({
+            action = 'toggleMeter'
+        })
+        meterActive = active
+    end
+
+    resetMeter()
+    SendNUIMessage({
+        action = 'resetMeter'
+    })
+end
+
 local function whitelistedVehicle()
     local veh = GetEntityModel(cache.vehicle)
     local retval = false
@@ -114,14 +129,8 @@ local function getDeliveryLocation()
                             SetEntityAsNoLongerNeeded(NpcData.Npc)
                             local targetCoords = sharedConfig.npcLocations.takeLocations[NpcData.LastNpc]
                             TaskGoStraightToCoord(NpcData.Npc, targetCoords.x, targetCoords.y, targetCoords.z, 1.0, -1, 0.0, 0.0)
-                            SendNUIMessage({
-                                action = 'toggleMeter'
-                            })
                             TriggerServerEvent('qb-taxi:server:NpcPay', meterData.currentFare)
-                            meterActive = false
-                            SendNUIMessage({
-                                action = 'resetMeter'
-                            })
+                            setMeterActive(false)
 
                             pickupLocation, dropOffLocation = nil, nil
 
@@ -163,7 +172,6 @@ local function callNpcPoly()
                     end
 
                     meterIsOpen = true
-                    meterActive = true
 
                     lastLocation = GetEntityCoords(cache.ped)
                     SendNUIMessage({
@@ -171,9 +179,7 @@ local function callNpcPoly()
                         toggle = true,
                         meterData = config.meter
                     })
-                    SendNUIMessage({
-                        action = 'toggleMeter'
-                    })
+                    setMeterActive(true)
                     pickupLocation = GetEntityCoords(cache.ped)
                     ClearPedTasksImmediately(NpcData.Npc)
                     FreezeEntityPosition(NpcData.Npc, false)
@@ -327,14 +333,8 @@ function dropNpcPoly()
                     SetEntityAsNoLongerNeeded(NpcData.Npc)
                     local targetCoords = sharedConfig.npcLocations.takeLocations[NpcData.LastNpc]
                     TaskGoStraightToCoord(NpcData.Npc, targetCoords.x, targetCoords.y, targetCoords.z, 1.0, -1, 0.0, 0.0)
-                    SendNUIMessage({
-                        action = 'toggleMeter'
-                    })
                     TriggerServerEvent('qb-taxi:server:NpcPay', meterData.currentFare)
-                    meterActive = false
-                    SendNUIMessage({
-                        action = 'resetMeter'
-                    })
+                    setMeterActive(false)
                     exports.qbx_core:Notify(locale('info.person_was_dropped_off'), 'success')
                     if NpcData.DeliveryBlip ~= nil then
                         RemoveBlip(NpcData.DeliveryBlip)
@@ -369,15 +369,7 @@ local function endFare()
         isInsidePickupZone, isInsideDropZone = false, false
     end
 
-    if meterActive then
-        SendNUIMessage({
-            action = 'toggleMeter'
-        })
-        SendNUIMessage({
-            action = 'resetMeter'
-        })
-        meterActive = false
-    end
+    setMeterActive(false)
 
     pickupLocation, dropOffLocation = nil, nil
     resetNpcTask()
@@ -505,7 +497,7 @@ function setupTaxiParkingZone()
                 if whitelistedVehicle() then
                     if meterIsOpen then
                         TriggerEvent('qb-taxi:client:toggleMeter')
-                        meterActive = false
+                        if not NpcData.NpcTaken then setMeterActive(false) end
                     end
                     DeleteVehicle(cache.vehicle)
                     exports.qbx_core:Notify(locale('info.taxi_returned'), 'success')
@@ -615,16 +607,13 @@ RegisterNetEvent('qb-taxi:client:DoTaxiNpc', function()
                                     pickupLocation = GetEntityCoords(cache.ped)
 
                                     meterIsOpen = true
-                                    meterActive = true
                                     lastLocation = GetEntityCoords(cache.ped)
                                     SendNUIMessage({
                                         action = 'openMeter',
                                         toggle = true,
                                         meterData = config.meter
                                     })
-                                    SendNUIMessage({
-                                        action = 'toggleMeter'
-                                    })
+                                    setMeterActive(true)
                                     ClearPedTasksImmediately(NpcData.Npc)
                                     FreezeEntityPosition(NpcData.Npc, false)
                                     TaskEnterVehicle(NpcData.Npc, cache.vehicle, -1, freeSeat, 1.0, 0)
