@@ -19,7 +19,9 @@
         "blip_name": "Downtown Cab Co.",
         "taxi_label_1": "Taxi Standard",
         "no_spawn_point": "Impossible de trouver un emplacement pour amener le taxi",
-        "taxi_returned": "Taxi Garé"
+        "taxi_returned": "Taxi Garé",
+        "request_taxi": "[E] - Demander un taxi",
+        "request_taxi_target": "Demander un taxi"
     },
     "menu": {
         "taxi_menu_header": "Taxi",

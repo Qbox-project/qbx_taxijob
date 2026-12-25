@@ -17,7 +17,11 @@
         "drop_off_npc": "[E] Sæt NPC af",
         "call_npc": "[E] Kald en NPC",
         "blip_name": "Midtby taxa",
-        "taxi_label_1": "Standart taxa"
+        "taxi_label_1": "Standart taxa",
+        "no_spawn_point": "Kunne ikke finde et sted at levere taxaen",
+        "taxi_returned": "Taxa parkeret",
+        "request_taxi": "[E] Hent en taxa",
+        "request_taxi_target": "Hent en taxa"
     },
     "menu": {
         "taxi_menu_header": "Taxa køretøjer",

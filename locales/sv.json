@@ -17,7 +17,11 @@
         "drop_off_npc": "[E] Släpp av NPC",
         "call_npc": "[E] Ropa på NPC",
         "blip_name": "Taxi",
-        "taxi_label_1": "Standard-bil"
+        "taxi_label_1": "Standard-bil",
+        "no_spawn_point": "Kunde inte hitta någon plats att ställa fram taxin på",
+        "taxi_returned": "Taxi parkerad",
+        "request_taxi": "[E] Hämta en taxi",
+        "request_taxi_target": "Hämta en taxi"
     },
     "menu": {
         "taxi_menu_header": "Taxibilar",

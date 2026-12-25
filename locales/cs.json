@@ -21,6 +21,7 @@
         "no_spawn_point": "Nepodařilo se najít místo pro zaparkování taxíku",
         "taxi_returned": "Taxík zaparkován",
         "request_taxi": "🚕 Objednat taxík",
+        "request_taxi_target": "Objednat taxík",
         "take_vehicle": "Vezmi naše "
     },
     "menu": {

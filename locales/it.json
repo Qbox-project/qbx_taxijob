@@ -17,7 +17,11 @@
         "drop_off_npc": "[E] Lascia NPC",
         "call_npc": "[E] Chiama NPC",
         "blip_name": "Taxi",
-        "taxi_label_1": "Standard Cab"
+        "taxi_label_1": "Taxi Standard",
+        "no_spawn_point": "Impossibile trovare un punto in cui portare il taxi",
+        "taxi_returned": "Taxi parcheggiato",
+        "request_taxi": "[E] - Richiedi un taxi",
+        "request_taxi_target": "Richiedi un taxi"
     },
     "menu": {
         "taxi_menu_header": "Veicoli Taxi",

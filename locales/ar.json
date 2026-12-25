@@ -17,7 +17,11 @@
         "drop_off_npc": "[E] - ﺎﻨﻠﺻﻭ",
         "call_npc": "[E] - ﺐﻛﺭﺍ",
         "blip_name": "ﻲﺴﻛﺎﺘﻟﺍ ﺰﻛﺮﻣ",
-        "taxi_label_1": "تاكسي"
+        "taxi_label_1": "تاكسي",
+        "no_spawn_point": "تعذر العثور على مكان لإحضار التاكسي",
+        "taxi_returned": "تم ركن التاكسي",
+        "request_taxi": "[E] - طلب تاكسي",
+        "request_taxi_target": "طلب تاكسي"
     },
     "menu": {
         "taxi_menu_header": "سيارات التاكسي",
