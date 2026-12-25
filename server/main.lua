@@ -99,7 +99,11 @@ lib.callback.register('qb-taxi:server:spawnTaxi', function(source, model, coords
 
     local plate = 'TAXI' .. math.random(1000, 9999)
     SetVehicleNumberPlateText(veh, plate)
-    TriggerClientEvent('vehiclekeys:client:SetOwner', source, plate)
+    if GetResourceState('qbx_vehiclekeys') == 'started' then
+        exports.qbx_vehiclekeys:GiveKeys(source, veh)
+    else
+        TriggerClientEvent('vehiclekeys:client:SetOwner', source, plate)
+    end
     return netId
 end)
 
