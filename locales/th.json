@@ -19,7 +19,9 @@
         "blip_name": "ดาวน์ทาวน์แค็บ",
         "taxi_label_1": "แท็กซี่มาตรฐาน",
         "no_spawn_point": "หาสถานที่ไปเอารถแท็กซี่ไม่ได้",
-        "taxi_returned": "ที่จอดแท็กซี่"
+        "taxi_returned": "ที่จอดแท็กซี่",
+        "request_taxi": "กด [E] เพื่อเรียกรถแท็กซี่",
+        "request_taxi_target": "เรียกรถแท็กซี่"
     },
     "menu": {
         "taxi_menu_header": "รถแท็กซี่",

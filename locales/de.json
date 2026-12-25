@@ -19,7 +19,9 @@
         "blip_name": "Taxigesellschaft",
         "taxi_label_1": "Standard Taxi",
         "no_spawn_point": "Unfähig, einen Ort zu finden, an den das Taxi gebracht werden kann",
-        "taxi_returned": "Taxi einparken"
+        "taxi_returned": "Taxi einparken",
+        "request_taxi": "[E] Taxi anfordern",
+        "request_taxi_target": "Taxi anfordern"
     },
     "menu": {
         "taxi_menu_header": "Taxifahrzeuge",

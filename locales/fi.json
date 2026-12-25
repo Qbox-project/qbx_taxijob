@@ -17,7 +17,11 @@
         "drop_off_npc": "[E] Jätä matkustaja",
         "call_npc": "[E] Soita NPC:lle",
         "blip_name": "Taksi",
-        "taxi_label_1": "Taksi"
+        "taxi_label_1": "Taksi",
+        "no_spawn_point": "Taksille ei löytynyt vapaata paikkaa",
+        "taxi_returned": "Taksi pysäköity",
+        "request_taxi": "[E] Nouda taksi",
+        "request_taxi_target": "Nouda taksi"
     },
     "menu": {
         "taxi_menu_header": "Taksit",

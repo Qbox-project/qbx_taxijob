@@ -17,7 +17,11 @@
         "drop_off_npc": "[E] Piyade Kardane NPC",
         "call_npc": "[E] Darkhast NPC",
         "blip_name": "Downtown Cab",
-        "taxi_label_1": "Taxi Mamuli"
+        "taxi_label_1": "Taxi Mamuli",
+        "no_spawn_point": "Makani Baraye Avardan Taxi Peyda Nashod",
+        "taxi_returned": "Taxi Park Shod",
+        "request_taxi": "[E] - Darkhast Taxi",
+        "request_taxi_target": "Darkhast Taxi"
     },
     "menu": {
         "taxi_menu_header": "List Mashin heye Taxi",
