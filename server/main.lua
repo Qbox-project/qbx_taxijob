@@ -99,6 +99,7 @@ lib.callback.register('qb-taxi:server:spawnTaxi', function(source, model, coords
 
     local plate = 'TAXI' .. math.random(1000, 9999)
     SetVehicleNumberPlateText(veh, plate)
+    Entity(veh).state:set('isJobTaxi', true, true)
     if GetResourceState('qbx_vehiclekeys') == 'started' then
         exports.qbx_vehiclekeys:GiveKeys(source, veh)
     else

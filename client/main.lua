@@ -494,7 +494,7 @@ function setupTaxiParkingZone()
         inside = function()
             if QBX.PlayerData.job.name ~= 'taxi' then return end
             if IsControlJustPressed(0, 38) then
-                if whitelistedVehicle() then
+                if cache.vehicle and Entity(cache.vehicle).state.isJobTaxi then
                     if meterIsOpen then
                         TriggerEvent('qb-taxi:client:toggleMeter')
                         if not NpcData.NpcTaken then setMeterActive(false) end
