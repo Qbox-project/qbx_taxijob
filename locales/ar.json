@@ -12,10 +12,10 @@
         "person_was_dropped_off": "تم إنزال الشخص",
         "npc_on_gps": "تم الاشاة لك في الخريطة عن المكان",
         "go_to_location": "إحضار إلى الموقع المحدد",
-        "vehicle_parking": "[~g~E~w~] - ﺕﺍﺭﺍﻳﺳﻟﺍ ﺝﺍﺭﻏ",
+        "vehicle_parking": "[E] - ﺕﺍﺭﺍﻳﺳﻟﺍ ﺝﺍﺭﻏ",
         "job_vehicles": "[~g~E~w~] - ﻞﻤﻌﻟﺍ ﺝﺍﺭﻏ",
-        "drop_off_npc": "[~g~E~w~] - ﺎﻨﻠﺻﻭ",
-        "call_npc": "[~g~E~w~] - ﺐﻛﺭﺍ",
+        "drop_off_npc": "[E] - ﺎﻨﻠﺻﻭ",
+        "call_npc": "[E] - ﺐﻛﺭﺍ",
         "blip_name": "ﻲﺴﻛﺎﺘﻟﺍ ﺰﻛﺮﻣ",
         "taxi_label_1": "تاكسي"
     },
