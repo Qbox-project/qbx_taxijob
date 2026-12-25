@@ -34,6 +34,7 @@ local NpcData = {
 }
 
 local taxiPed = nil
+local taxiBlip = nil
 
 local function resetNpcTask()
     NpcData = {
@@ -357,7 +358,7 @@ end
 
 local function setLocationsBlip()
     if not config.useBlips then return end
-    local taxiBlip = AddBlipForCoord(config.locations.main.coords.x, config.locations.main.coords.y, config.locations.main.coords.z)
+    taxiBlip = AddBlipForCoord(config.locations.main.coords.x, config.locations.main.coords.y, config.locations.main.coords.z)
     SetBlipSprite(taxiBlip, 198)
     SetBlipDisplay(taxiBlip, 4)
     SetBlipScale(taxiBlip, 0.6)
@@ -366,6 +367,18 @@ local function setLocationsBlip()
     BeginTextCommandSetBlipName('STRING')
     AddTextComponentSubstringPlayerName(locale('info.blip_name'))
     EndTextCommandSetBlipName(taxiBlip)
+end
+
+local function removeLocationsBlip()
+    if not taxiBlip then return end
+
+    RemoveBlip(taxiBlip)
+    taxiBlip = nil
+end
+
+local function hidePrompt(text)
+    local _, shownText = lib.isTextUIOpen()
+    if shownText == text then lib.hideTextUI() end
 end
 
 local function taxiGarage()
@@ -393,6 +406,7 @@ end
 local function setupGarageZone()
     if config.useTarget then
         lib.requestModel(`a_m_m_indian_01`)
+        if taxiPed or QBX.PlayerData.job?.name ~= 'taxi' then return end
         taxiPed = CreatePed(3, `a_m_m_indian_01`, 894.93, -179.12, 74.7 - 1.0, 237.09, false, true)
         SetModelAsNoLongerNeeded(`a_m_m_indian_01`)
         SetBlockingOfNonTemporaryEvents(taxiPed, true)
@@ -439,10 +453,17 @@ local function setupGarageZone()
 end
 
 local function destroyGarageZone()
+    if taxiPed then
+        exports.ox_target:removeLocalEntity(taxiPed)
+        DeletePed(taxiPed)
+        taxiPed = nil
+    end
+
     if not garageZone then return end
 
     garageZone:remove()
     garageZone = nil
+    hidePrompt(locale('info.request_taxi'))
 end
 
 function setupTaxiParkingZone()
@@ -478,6 +499,7 @@ local function destroyTaxiParkingZone()
 
     taxiParkingZone:remove()
     taxiParkingZone = nil
+    hidePrompt(locale('info.vehicle_parking'))
 end
 
 RegisterNetEvent('qb-taxi:client:TakeVehicle', function(data)
@@ -690,16 +712,27 @@ CreateThread(function()
 end)
 
 local function init()
-    if QBX.PlayerData.job.name == 'taxi' then
-        setupGarageZone()
-        setupTaxiParkingZone()
-        setLocationsBlip()
-    end
+    local isTaxiDriver = QBX.PlayerData.job?.name == 'taxi'
+    if isTaxiDriver and taxiParkingZone then return end
+
+    destroyGarageZone()
+    destroyTaxiParkingZone()
+    removeLocationsBlip()
+    if not isTaxiDriver then return end
+
+    setupTaxiParkingZone()
+    setLocationsBlip()
+    setupGarageZone()
 end
 
 RegisterNetEvent('QBCore:Client:OnJobUpdate', function()
-    destroyGarageZone()
-    destroyTaxiParkingZone()
+    init()
+end)
+
+RegisterNetEvent('qbx_core:client:onGroupUpdate', function(groupName, grade)
+    if groupName ~= 'taxi' or grade then return end
+
+    Wait(1000) -- SetJob removes the old grade first and adds the new one right after
     init()
 end)
 
@@ -710,6 +743,11 @@ end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     isLoggedIn = false
+    init()
+end)
+
+AddEventHandler('onResourceStop', function(resource)
+    if resource == cache.resource and taxiPed then DeletePed(taxiPed) end
 end)
 
 CreateThread(function()
