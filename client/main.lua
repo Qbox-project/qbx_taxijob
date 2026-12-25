@@ -404,7 +404,10 @@ local function taxiGarage()
     local registeredMenu = {
         id = 'garages_depotlist',
         title = locale('menu.taxi_menu_header'),
-        options = {}
+        options = {},
+        onExit = function()
+            if garageZone and garageZone:contains(GetEntityCoords(cache.ped)) then garageZone:onEnter() end
+        end
     }
     local options = {}
     for _, v in pairs(config.allowedVehicles) do
