@@ -189,6 +189,7 @@ local function callNpcPoly()
                         RemoveBlip(NpcData.NpcBlip)
                     end
                     getDeliveryLocation()
+                    dropOffLocation = config.pzLocations.dropLocations[NpcData.CurrentDeliver].coord.xyz
                     NpcData.NpcTaken = true
                     createNpcDelieveryLocation()
                     zone:remove()
