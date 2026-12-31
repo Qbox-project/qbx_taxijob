@@ -336,6 +336,7 @@ function dropNpcPoly()
                     TaskGoStraightToCoord(NpcData.Npc, targetCoords.x, targetCoords.y, targetCoords.z, 1.0, -1, 0.0, 0.0)
                     TriggerServerEvent('qb-taxi:server:NpcPay', meterData.currentFare)
                     setMeterActive(false)
+                    pickupLocation, dropOffLocation = nil, nil
                     exports.qbx_core:Notify(locale('info.person_was_dropped_off'), 'success')
                     if NpcData.DeliveryBlip ~= nil then
                         RemoveBlip(NpcData.DeliveryBlip)
